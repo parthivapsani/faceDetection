@@ -17,7 +17,7 @@ black = (0, 0, 0)
 
 def get_outputs_names(net):
     layers_names = net.getLayerNames()
-    return [layers_names[i[0] - 1] for i in net.getUnconnectedOutLayers()]
+    return [layers_names[int(i) - 1] for i in np.asarray(net.getUnconnectedOutLayers()).flatten()]
 
 
 # Draw the predicted bounding box
@@ -59,8 +59,8 @@ def processFaces(frame, outs, conf_threshold, nms_threshold):
     # overlapping boxes with lower confidences.
     indices = cv2.dnn.NMSBoxes(boxes, confidences, conf_threshold, nms_threshold)
 
-    for i in indices:
-        i = i[0]
+    for i in np.asarray(indices).flatten():
+        i = int(i)
         box = boxes[i]
         left = box[0]
         top = box[1]

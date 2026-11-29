@@ -63,7 +63,7 @@ if args.get_help:
     print("'--live' or '-l' is used to set the video input to the current device's webcam")
     print("Only one of these two arguments is required for program operation, if both are provided, live recording will take precedence\n")
     sys.exit(0)
-elif not (args.live and args.video):  # Default to live demo if no video source argument is provided
+elif not (args.live or args.video):  # Default to live demo if no video source argument is provided
     args.live = True
 
 if args.live:  # Camera checks
@@ -98,8 +98,9 @@ else:
 # Checks if the config file is present
 if not os.path.isfile(args.model_cfg) or not str(args.model_cfg).endswith(".cfg"):
     print("Provided config file '{}' is not valid, defaulting to {}".format(args.model_cfg, './cfg/yoloface.cfg'))
+    args.model_cfg = './cfg/yoloface.cfg'
 else:
-    print('The weights of model file:', args.model_weights)
+    print('The config of model file:', args.model_cfg)
 
 # Check outputs directory
 if not os.path.exists(args.output_dir):
@@ -190,10 +191,10 @@ def processImage(frame, count, angle, dirPath, dirPath2):
 
 
 def getRotationAngle(originalFrame, angle=0):
-    if angle:
-        frame = rotateFrame(originalFrame, angle)
-    elif angle == 360:
+    if angle == 360:
         sys.exit("No faces were detected in the first frame")
+    elif angle:
+        frame = rotateFrame(originalFrame, angle)
     else:
         frame = originalFrame
     # Creates the DNN
